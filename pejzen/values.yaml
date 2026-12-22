@@ -7,7 +7,7 @@ deployment:
   image:
     repository: docker-registry.mw.local/pejzen-frontend
     # Written by the Argo CD image updater after each build. The first build replaces this tag.
-    tag: 0.0.1-aplha.1
+    tag: 20261222-161451-6adfe82
   service:
     name: pejzen-frontend
     targetPort: 80
