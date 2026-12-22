@@ -1,0 +1,9 @@
+---
+apiVersion: v2
+name: biodom
+appVersion: "1.0"
+description: "biodom.dk: frontend, backend and the documents volume"
+version: 1.0.0
+type: application
+# No dependency on deployment-template: that chart cannot mount a volume or set
+# environment variables from a secret, and biodom needs both. The templates are in this folder.

@@ -3,10 +3,10 @@ apiVersion: v2
 name: pejzen-frontend
 appVersion: "1.0"
 description: "Pejzen frontend"
-version: 1.1.0
+version: 1.2.0
 type: application
 dependencies:
   - name: deployment-template
-    version: 0.0.41
-    repository: https://matiwall.github.io/homelab.helm-charts/
+    version: 0.1.15
+    repository: https://matiwall.github.io/HomeLab.ClusterTools.HelmCharts/
     alias: deployment

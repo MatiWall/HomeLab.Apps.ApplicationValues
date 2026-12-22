@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: biodom-frontend
+  labels:
+    app: biodom-frontend
+spec:
+  replicas: {{ .Values.frontend.replicaCount }}
+  revisionHistoryLimit: 1
+  selector:
+    matchLabels:
+      app: biodom-frontend
+  template:
+    metadata:
+      labels:
+        app: biodom-frontend
+    spec:
+      containers:
+        - name: biodom-frontend
+          image: "{{ .Values.frontend.image.repository }}:{{ .Values.frontend.image.tag }}"
+          imagePullPolicy: {{ .Values.frontend.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 80
+          volumeMounts:
+            # nginx serves /docs/ from here (see frontend/nginx.conf in the biodom repository).
+            - name: documents
+              mountPath: /srv/docs
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: "32Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "250m"
+      volumes:
+        - name: documents
+          persistentVolumeClaim:
+            claimName: biodom-documents-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: biodom-frontend
+  labels:
+    app: biodom-frontend
+spec:
+  ports:
+    - port: 80
+      targetPort: 80
+  selector:
+    app: biodom-frontend
+  type: ClusterIP

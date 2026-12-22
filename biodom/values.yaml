@@ -1,0 +1,29 @@
+# biodom.dk. Built from the frontend and backend folders of the biodom repository.
+# The two image tags are written by the Argo CD image updater after each build.
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: docker-registry.mw.local/biodom-frontend
+    tag: placeholder-until-first-build
+    pullPolicy: IfNotPresent
+
+backend:
+  replicaCount: 1
+  image:
+    repository: docker-registry.mw.local/biodom-backend
+    tag: placeholder-until-first-build
+    pullPolicy: IfNotPresent
+  # The secret with RESEND_API_KEY, RESEND_RECEIVER_EMAIL and RESEND_SENDER_EMAIL.
+  # Without it the backend still starts, and the contact form answers 503.
+  secretName: biodom-backend-secrets
+
+ingress:
+  # The address inside the home network. The public address goes through the Cloudflare tunnel.
+  host: biodom.mw.local
+
+documents:
+  # The PDFs served at /docs/. About 400 MB, not in git: copy media/docs to this folder on the NFS server.
+  nfsServer: 192.168.0.11
+  nfsPath: /mnt/ext1/biodom-docs
+  size: 2Gi

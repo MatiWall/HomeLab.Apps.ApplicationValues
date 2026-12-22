@@ -1,0 +1,30 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: biodom-ingress-route
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`{{ .Values.ingress.host }}`)
+      priority: 1
+      services:
+        - name: biodom-frontend
+          port: 80
+  tls:
+    secretName: biodom-tls-secret
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: biodom-cert
+spec:
+  secretName: biodom-tls-secret
+  issuerRef:
+    name: local-ca
+    kind: ClusterIssuer
+  dnsNames:
+    - {{ .Values.ingress.host }}
+  duration: 8760h
+  renewBefore: 720h

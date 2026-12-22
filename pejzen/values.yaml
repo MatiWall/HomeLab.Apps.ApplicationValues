@@ -1,20 +1,19 @@
-# my-react-app/values.yaml
+# The pejzen site: the React frontend served by nginx. Built from the frontend folder of the pejzen repository.
 
-
+global:
+  name: pejzen-frontend
 deployment:
   replicaCount: 1
   image:
     repository: docker-registry.mw.local/pejzen-frontend
+    # Written by the Argo CD image updater after each build. The first build replaces this tag.
     tag: 0.0.1-aplha.1
-    pullPolicy: IfNotPresent
-
   service:
     name: pejzen-frontend
-    type: ClusterIP
-    port: 80
-
+    targetPort: 80
   ingress:
-    enabled: true
-    pathType: ImplementationSpecific
+    enable: true
     host: pejzen.mw.local
     path: /
+    tls:
+      enable: true

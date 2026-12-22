@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: biodom-documents-pv
+spec:
+  capacity:
+    storage: {{ .Values.documents.size }}
+  volumeMode: Filesystem
+  accessModes:
+    - ReadOnlyMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: nfs-storage
+  nfs:
+    path: {{ .Values.documents.nfsPath }}
+    server: {{ .Values.documents.nfsServer }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: biodom-documents-pvc
+spec:
+  accessModes:
+    - ReadOnlyMany
+  volumeMode: Filesystem
+  resources:
+    requests:
+      storage: {{ .Values.documents.size }}
+  storageClassName: nfs-storage
+  volumeName: biodom-documents-pv
