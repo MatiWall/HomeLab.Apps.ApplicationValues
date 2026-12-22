@@ -7,7 +7,6 @@ frontend:
     repository: docker-registry.mw.local/biodom-frontend
     tag: 20261222-161545-61c53d4
     pullPolicy: IfNotPresent
-
 backend:
   replicaCount: 1
   image:
@@ -17,11 +16,9 @@ backend:
   # The secret with RESEND_API_KEY, RESEND_RECEIVER_EMAIL and RESEND_SENDER_EMAIL.
   # Without it the backend still starts, and the contact form answers 503.
   secretName: biodom-backend-secrets
-
 ingress:
   # The address inside the home network. The public address goes through the Cloudflare tunnel.
   host: biodom.mw.local
-
 documents:
   # The PDFs served at /docs/. About 400 MB, not in git: copy media/docs to this folder on the NFS server.
   nfsServer: 192.168.0.11
