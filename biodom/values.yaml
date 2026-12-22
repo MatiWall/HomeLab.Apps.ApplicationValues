@@ -11,7 +11,7 @@ backend:
   replicaCount: 1
   image:
     repository: docker-registry.mw.local/biodom-backend
-    tag: placeholder-until-first-build
+    tag: 20261222-161545-61c53d4
     pullPolicy: IfNotPresent
   # The secret with RESEND_API_KEY, RESEND_RECEIVER_EMAIL and RESEND_SENDER_EMAIL.
   # Without it the backend still starts, and the contact form answers 503.
