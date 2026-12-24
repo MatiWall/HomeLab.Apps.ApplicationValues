@@ -6,7 +6,7 @@ deployment:
   replicaCount: 1
   image:
     repository: docker-registry.mw.local/fittracker-frontend
-    tag: 20261224-085417-23152ee
+    tag: 20261224-153022-5e7d346
   service:
     name: fittracker-frontend
     targetPort: 8000
