@@ -1,0 +1,37 @@
+# Home Assistant, running the official image. Everything else is set up in its own UI.
+
+image:
+  repository: ghcr.io/home-assistant/home-assistant
+  # Update Home Assistant by changing this version. Read the release notes first:
+  # a monthly release (2027.1, 2027.2, ...) can hold breaking changes.
+  tag: "2026.12.3"
+  pullPolicy: IfNotPresent
+
+timezone: Europe/Copenhagen
+
+# The Pi it runs on. Its config folder is on that Pi's external disk, so it cannot move to the other one.
+node: pi5-m1
+
+config:
+  # The folder on the node that holds everything Home Assistant writes: settings, logins,
+  # automations, dashboards and the history database. Created on first start. Not in git: back it up.
+  hostPath: /mnt/ext1/home-assistant
+  # Who may tell Home Assistant the real address of a visitor: Traefik and the Cloudflare tunnel.
+  # They reach it from a pod address (10.42.x.x) or, from the other Pi, from that Pi's own address.
+  # Without this, every page answers "400 Bad Request". Read on first start only (see README).
+  trustedProxies:
+    - 10.42.0.0/16
+    - 192.168.0.11
+    - 192.168.0.76
+
+ingress:
+  # The address inside the home network. A public address goes through the Cloudflare tunnel.
+  host: homeassistant.mw.local
+
+resources:
+  requests:
+    memory: "512Mi"
+    cpu: "250m"
+  limits:
+    memory: "2Gi"
+    cpu: "2"

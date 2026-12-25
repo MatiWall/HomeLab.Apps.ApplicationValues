@@ -4,6 +4,9 @@ global:
   name: mwstack-authenticator
 deployment:
   replicaCount: 1
+  # Mounted as /app/secrets.yaml. Comes from templates/sealed-secret.yaml, see README.md.
+  secrets:
+    enable: true
   image:
     repository: docker-registry.mw.local/mwstack-authenticator
     tag: 20260324-173959-089aac6
@@ -24,5 +27,9 @@ deployment:
     db_port: 5432
     db_name: MWStackUsers
     db_user: postgres
-    db_password: postgres
+    base_url: https://authenticator.mw.local
+    url_forgot_password: login/forgot/reset
+    # Comma-separated. Login tokens are only ever sent to these origins.
+    allowed_redirect_origins: https://fittracker.mw.local
+    registration_enabled: false
     enable_otel: true

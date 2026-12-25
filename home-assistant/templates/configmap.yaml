@@ -1,0 +1,23 @@
+# The first configuration.yaml. The deployment copies it into the config folder only when
+# there is none yet, so later changes made on the disk or in the UI are kept.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: home-assistant-first-config
+data:
+  configuration.yaml: |
+    # Loads the standard set of integrations.
+    default_config:
+
+    # Trust Traefik and the Cloudflare tunnel as proxies.
+    http:
+      use_x_forwarded_for: true
+      trusted_proxies:
+    {{- range .Values.config.trustedProxies }}
+        - {{ . }}
+    {{- end }}
+
+    # Where the UI saves automations, scripts and scenes.
+    automation: !include automations.yaml
+    script: !include scripts.yaml
+    scene: !include scenes.yaml

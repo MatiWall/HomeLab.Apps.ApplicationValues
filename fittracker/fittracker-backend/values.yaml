@@ -2,8 +2,12 @@
 
 global:
   system: mwstack-fittracker-backend
+  name: mwstack-fittracker-backend
 deployment:
   replicaCount: 1
+  # Mounted as /app/secrets.yaml. Comes from templates/sealed-secret.yaml, see README.md.
+  secrets:
+    enable: true
   image:
     repository: docker-registry.mw.local/fittracker-backend
     tag: 20260301-103501-046d970
@@ -11,6 +15,7 @@ deployment:
     name: fittracker-backend
     type: ClusterIP
     port: 80
+    targetPort: 8001
   ingress:
     enabled: true
     pathType: ImplementationSpecific
@@ -21,5 +26,13 @@ deployment:
   appconfig:
     db_host: postgres-service.postgres.svc.cluster.local
     db_name: FitTracker
+    db_port: 5432
+    db_user: postgres
     enable_otel: true
     host: 0.0.0.0
+    port: 8001
+    debug: false
+    # The auth service inside the cluster, asked whether a login still counts.
+    auth_url: http://mwstack-authenticator-frontend.mwstack.svc.cluster.local
+    cors_origins:
+      - https://fittracker.mw.local
