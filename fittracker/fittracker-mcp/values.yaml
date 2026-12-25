@@ -1,0 +1,23 @@
+# MCP server (Streamable HTTP at /mcp) for AI clients, with a FitTracker access token:
+#   claude mcp add --transport http fittracker https://fittracker-mcp.mw.local/mcp --header "Authorization: Bearer ft_pat_..."
+# It holds no data or secrets: every call goes to fittracker-backend with the caller's token. The backend address is
+# the image's BACKEND_URL default (http://fittracker-backend.fittracker.svc.cluster.local).
+
+global:
+  name: mwstack-fittracker-mcp
+deployment:
+  replicaCount: 1
+  image:
+    repository: docker-registry.mw.local/fittracker-mcp
+    tag: latest
+  service:
+    name: fittracker-mcp
+    type: ClusterIP
+    port: 80
+    targetPort: 8002
+  ingress:
+    enabled: true
+    host: fittracker-mcp.mw.local
+    path: /
+    tls:
+      enable: true
