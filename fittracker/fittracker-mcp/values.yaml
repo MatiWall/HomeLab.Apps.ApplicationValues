@@ -9,7 +9,7 @@ deployment:
   replicaCount: 1
   image:
     repository: docker-registry.mw.local/fittracker-mcp
-    tag: latest
+    tag: 20261225-100031-5fa6d9f
   service:
     name: fittracker-mcp
     type: ClusterIP
