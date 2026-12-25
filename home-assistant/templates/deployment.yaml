@@ -1,0 +1,95 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: home-assistant
+  labels:
+    app: home-assistant
+spec:
+  replicas: 1
+  revisionHistoryLimit: 1
+  # Stop the old pod before starting the new one: two cannot share port 8123 or the database.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: home-assistant
+  template:
+    metadata:
+      labels:
+        app: home-assistant
+    spec:
+      # On the node's own network, so Home Assistant can find devices that announce themselves
+      # on the home network (smart plugs, Chromecast, Sonos, HomeKit).
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      nodeSelector:
+        kubernetes.io/hostname: {{ .Values.node }}
+      initContainers:
+        # Puts the first config files in place, only where they are missing.
+        - name: first-config
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              [ -f /config/configuration.yaml ] || cp /first-config/configuration.yaml /config/configuration.yaml
+              [ -f /config/automations.yaml ] || echo "[]" > /config/automations.yaml
+              [ -f /config/scripts.yaml ] || touch /config/scripts.yaml
+              [ -f /config/scenes.yaml ] || touch /config/scenes.yaml
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: first-config
+              mountPath: /first-config
+      containers:
+        - name: home-assistant
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: TZ
+              value: {{ .Values.timezone }}
+          ports:
+            - name: http
+              containerPort: 8123
+          volumeMounts:
+            - name: config
+              mountPath: /config
+          # The first start installs integrations and can take minutes: allow five.
+          startupProbe:
+            tcpSocket:
+              port: 8123
+            periodSeconds: 10
+            failureThreshold: 30
+          readinessProbe:
+            tcpSocket:
+              port: 8123
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 8123
+            periodSeconds: 30
+            failureThreshold: 5
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: config
+          hostPath:
+            path: {{ .Values.config.hostPath }}
+            type: DirectoryOrCreate
+        - name: first-config
+          configMap:
+            name: home-assistant-first-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: home-assistant
+  labels:
+    app: home-assistant
+spec:
+  ports:
+    - port: 8123
+      targetPort: 8123
+  selector:
+    app: home-assistant
+  type: ClusterIP

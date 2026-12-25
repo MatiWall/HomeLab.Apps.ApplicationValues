@@ -1,0 +1,9 @@
+---
+apiVersion: v2
+name: home-assistant
+appVersion: "2026.12.3"
+description: "Home Assistant: the official image, with its config folder on the external disk of pi5-m1"
+version: 1.0.0
+type: application
+# No dependency on deployment-template: that chart cannot use the host network or mount a volume,
+# and Home Assistant needs both. The templates are in this folder.
