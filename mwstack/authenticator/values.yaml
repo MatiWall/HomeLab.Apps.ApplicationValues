@@ -9,7 +9,7 @@ deployment:
     enable: true
   image:
     repository: docker-registry.mw.local/mwstack-authenticator
-    tag: 20260324-173959-089aac6
+    tag: 20261227-131202-2274a73
     pullPolicy: IfNotPresent
   service:
     name: mwstack-authenticator-frontend
