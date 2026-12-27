@@ -35,4 +35,5 @@ deployment:
     # The auth service inside the cluster, asked whether a login still counts.
     auth_url: http://mwstack-authenticator-frontend.mwstack.svc.cluster.local
     cors_origins:
+      - https://fittracker.mwstack.org
       - https://fittracker.mw.local

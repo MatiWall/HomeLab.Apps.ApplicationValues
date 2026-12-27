@@ -27,9 +27,10 @@ deployment:
     db_port: 5432
     db_name: MWStackUsers
     db_user: postgres
-    base_url: https://authenticator.mw.local
+    base_url: https://authenticator.mwstack.org
     url_forgot_password: login/forgot/reset
     # Comma-separated. Login tokens are only ever sent to these origins.
-    allowed_redirect_origins: https://fittracker.mw.local
+    # The first one is the default, so keep the public address first.
+    allowed_redirect_origins: https://fittracker.mwstack.org,https://fittracker.mw.local
     registration_enabled: false
     enable_otel: true
