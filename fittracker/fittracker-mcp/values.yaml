@@ -1,5 +1,7 @@
 # MCP server (Streamable HTTP at /mcp) for AI clients, with a FitTracker access token:
-#   claude mcp add --transport http fittracker https://fittracker-mcp.mw.local/mcp --header "Authorization: Bearer ft_pat_..."
+#   claude mcp add --scope user --transport http fittracker https://fittracker-mcp.mwstack.org/mcp --header "Authorization: Bearer ft_pat_..."
+# Use the public address (through the Cloudflare tunnel). The fittracker-mcp.mw.local address below has a certificate
+# from the cluster's own authority, which Claude Code does not trust without NODE_EXTRA_CA_CERTS.
 # It holds no data or secrets: every call goes to fittracker-backend with the caller's token. The backend address is
 # the image's BACKEND_URL default (http://fittracker-backend.fittracker.svc.cluster.local).
 

@@ -32,5 +32,5 @@ deployment:
     # Comma-separated. Login tokens are only ever sent to these origins.
     # The first one is the default, so keep the public address first.
     allowed_redirect_origins: https://fittracker.mwstack.org,https://fittracker.mw.local
-    registration_enabled: false
+    registration_enabled: true
     enable_otel: true
