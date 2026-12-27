@@ -1,0 +1,21 @@
+# The floorplanner viewer: static files served by nginx. Houses stay on the visitor's own machine,
+# so there is no volume, no database and no secret. Built from the floorplanner repository.
+
+global:
+  name: floorplanner
+deployment:
+  replicaCount: 1
+  image:
+    repository: docker-registry.mw.local/floorplanner
+    # Written by the Argo CD image updater after each build. The first build replaces this tag.
+    tag: not-built-yet
+  service:
+    name: floorplanner
+    targetPort: 80
+  ingress:
+    enable: true
+    host: floorplanner.mw.local
+    path: /
+    # Must stay on: browsers only let a page open and save files over https.
+    tls:
+      enable: true

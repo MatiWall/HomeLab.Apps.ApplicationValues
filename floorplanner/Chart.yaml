@@ -1,0 +1,12 @@
+---
+apiVersion: v2
+name: floorplanner
+appVersion: "1.0"
+description: "Floorplanner viewer"
+version: 1.0.0
+type: application
+dependencies:
+  - name: deployment-template
+    version: 0.1.15
+    repository: https://matiwall.github.io/HomeLab.ClusterTools.HelmCharts/
+    alias: deployment
