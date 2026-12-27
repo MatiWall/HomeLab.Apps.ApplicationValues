@@ -10,7 +10,7 @@ deployment:
     enable: true
   image:
     repository: docker-registry.mw.local/fittracker-backend
-    tag: 20261227-123638-404ae9a
+    tag: 20261227-163510-ed08974
   service:
     name: fittracker-backend
     type: ClusterIP
@@ -35,5 +35,5 @@ deployment:
     # The auth service inside the cluster, asked whether a login still counts.
     auth_url: http://mwstack-authenticator-frontend.mwstack.svc.cluster.local
     cors_origins:
-      - https://fittracker.mwstack.org
-      - https://fittracker.mw.local
+    - https://fittracker.mwstack.org
+    - https://fittracker.mw.local
