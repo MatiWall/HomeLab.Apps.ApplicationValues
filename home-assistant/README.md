@@ -14,8 +14,26 @@ this folder only says how it runs.
 
 1. Add a DNS record for `homeassistant.mw.local`, like the other `mw.local` addresses.
 2. Push this folder and the entry in `HomeLab.ArgoCD.Applications`. Argo CD deploys it; the folder on the disk is created by itself.
-3. Open the address and create your account. The first start can take a few minutes.
-4. Turn on two-step login under your profile before giving it a public address.
+3. Open `http://192.168.0.11:8123` (straight to the Pi, not through Traefik) and create your account.
+   The first start can take a few minutes.
+4. Set the trusted proxies (see below). Until then `homeassistant.mw.local` answers "400 Bad Request".
+5. Turn on two-step login under your profile before giving it a public address.
+
+## Trusted proxies
+
+Traefik and the Cloudflare tunnel pass on the visitor's real address, and Home Assistant refuses
+that from anyone it does not trust. Since 2026.8 this is set in the UI only; an `http:` block in
+`configuration.yaml` is ignored.
+
+Settings, System, Network, Reverse proxy: turn on **Trust X-Forwarded-For** and add
+
+| Trusted proxy | Who it is |
+|---|---|
+| `10.42.0.0/16` | pods in the cluster (Traefik, the Cloudflare tunnel) |
+| `192.168.0.11/32` | `pi5-m1` |
+| `192.168.0.76/32` | `pi5-w1` |
+
+The log line `A request from a reverse proxy was received from <address>` names an address that is missing here.
 
 ## Update
 
@@ -27,8 +45,8 @@ Everything Home Assistant knows is in `/mnt/ext1/home-assistant` and nowhere els
 (Settings, System, Backups makes a file you can download).
 
 `configuration.yaml` is put there on the first start only, from `templates/configmap.yaml`.
-After that the file on the disk counts: changing `config.trustedProxies` in `values.yaml` does
-nothing until you edit the file on the disk too, or delete it and restart the pod.
+After that the file on the disk counts: a change to the template does nothing until you edit
+the file on the disk too, or delete it and restart the pod.
 
 ## A public address
 

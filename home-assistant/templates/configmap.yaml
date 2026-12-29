@@ -9,13 +9,8 @@ data:
     # Loads the standard set of integrations.
     default_config:
 
-    # Trust Traefik and the Cloudflare tunnel as proxies.
-    http:
-      use_x_forwarded_for: true
-      trusted_proxies:
-    {{- range .Values.config.trustedProxies }}
-        - {{ . }}
-    {{- end }}
+    # The trusted proxies (Traefik, the Cloudflare tunnel) are set in the UI, not here:
+    # since 2026.8 Home Assistant no longer reads an "http:" block from this file (see README).
 
     # Where the UI saves automations, scripts and scenes.
     automation: !include automations.yaml
