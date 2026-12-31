@@ -10,7 +10,7 @@ deployment:
     enable: true
   image:
     repository: docker-registry.mw.local/fittracker-backend
-    tag: 20261229-080147-837cd93
+    tag: 20261231-074938-142cd1e
   service:
     name: fittracker-backend
     type: ClusterIP
