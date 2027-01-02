@@ -8,7 +8,7 @@ deployment:
   image:
     repository: docker-registry.mw.local/floorplanner
     # Written by the Argo CD image updater after each build. The first build replaces this tag.
-    tag: 20270102-151032-0ebef93
+    tag: 20270102-152448-8690def
   service:
     name: floorplanner
     targetPort: 80
